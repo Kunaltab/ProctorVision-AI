@@ -103,15 +103,3 @@ GitHub Actions also checks Python and JavaScript syntax and runs the database te
 ## Privacy and limitations
 
 The server writes the most recent session's activity to `activity.txt`. Delete local logs and databases when they are no longer needed. Obtain consent before using a camera or microphone. The summary is shared across the local application and the project lacks production-grade access controls, consent management and deployment hardening. Do not expose this demo publicly or use it for high-stakes decisions without further development and review.
-
-## Author
-
-**Kunal Prajapati**
-
-Developer of ProctorVision-AI.
-
-GitHub: https://github.com/Kunaltab
-
-## Third-party acknowledgments
-
-See [third-party notices](THIRD_PARTY_NOTICES.md) for software and model attribution and usage terms.
