@@ -52,7 +52,7 @@ Open [http://127.0.0.1:5000](http://127.0.0.1:5000), create an account, sign in 
 
 The download script places `shape_predictor_68_face_landmarks.dat` in `shape_predictor_model/`. The model is excluded from Git because of its size and usage terms. Dlib notes that the iBUG 300-W dataset excludes commercial use. Review the [dlib example and licensing note](https://dlib.net/face_landmark_detection_ex.cpp.html) before using it. The YOLOv3-tiny weights and configuration are included under `object_detection_model/`.
 
-If dlib fails to install, install CMake and your platform's C++ compiler, then retry the dependency installation. The setup checker verifies file and package presence. It does not test camera access or validate model contents. See [third-party notices](THIRD_PARTY_NOTICES.md) for attribution and usage terms.
+If dlib fails to install, install CMake and your platform's C++ compiler, then retry the dependency installation. The setup checker verifies file and package presence. It does not test camera access or validate model contents.
 
 ## Database
 
