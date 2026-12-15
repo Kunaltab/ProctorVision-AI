@@ -1,0 +1,14 @@
+AI-Based Online Exam Proctoring System
+
+See README.md for setup, dependencies, project structure and privacy guidance.
+
+Entry points
+- server.py: local Flask exam portal
+- main.py: web camera processing
+- app.py: standalone desktop demonstration
+- temp.py: desktop feature experiment
+- audio_detection.py: optional microphone experiment
+
+Local data
+- activity.txt: generated activity log
+- backend/local_quizo.db: generated SQLite database

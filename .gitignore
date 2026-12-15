@@ -1,0 +1,26 @@
+# Python environments and caches
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Local configuration and data
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+activity.txt
+suspicious_frame.jpg
+
+# Downloaded facial landmark model
+shape_predictor_model/*.dat
+shape_predictor_model/*.bz2
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/

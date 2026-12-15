@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/style.css">
+    <title>Quizo</title>
+    <link rel="icon" href="../static/images/Portal.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <!-- start quiz button  -->
+    <div class="start_btn"><button>Start Quiz</button></div>
+
+    <!-- info box  -->
+    <div class="info_box">
+        <div class="info-title"><span>Rules for the exam's quiz</span></div>
+        <div class="info-list">
+            <div class="info">
+                1. Once you select your answer, it can't be undone.
+            </div>
+            <div class="info">
+                2. You will have only 15 seconds per each question.
+            </div>
+            <div class="info">
+                3. You'll get points on the basis of your correct answers.
+            </div>
+            <div class="info">
+                4. Continuing starts the local server's webcam and records activity estimates on this computer.
+            </div>
+        </div>
+        <div class="buttons">
+            <button class="quit">Exit Quiz</button>
+            <button class="restart">Agree &amp; Continue</button>
+        </div>
+    </div>
+
+    <!-- Quiz box  -->
+    <div class="quiz_box">
+        <header>
+            <div class="title">Quizo</div>
+            <div class="timer">
+                <div class="time_left_txt">Time Left</div>
+                <div class="timer_sec">15</div>
+            </div>
+            <div class="time_line"></div>
+        </header>
+        <section>
+            <div class="que_text"></div>
+            <div class="option_list"></div>
+        </section>
+
+        <footer>
+            <div class="total_que">
+            </div>
+            <button class="next_btn">Next Question</button>
+        </footer>
+    </div>
+
+    <!-- Result Box -->
+    <div class="result_box">
+        <div class="icon">
+          <i class="fas fa-crown"></i>
+        </div>
+        <div class="complete_text">You've completed the Quiz!</div>
+        <div class="score_text">
+          <!-- Here I've inserted Score Result from JavaScript -->
+        </div>
+        <div class="wait_text">Wait ...</div>
+        <a href="/leaderboard">
+            <button class="leaderboard">
+              Leaderboard
+            </button>
+          </a>
+      </div>
+    
+    <div class="camera hidden" id="cameraPanel">
+        <video id="browserCamera" autoplay muted playsinline></video>
+        <img class="hidden" data-feed-url="{{ url_for('video_feed') }}" id="videoElement" alt="Proctoring camera feed">
+    </div>
+    <div class="stop_camera_btn hidden" id="stopCameraPanel">
+        <button id="stopButton">Stop Camera</button>
+    </div>
+
+    <script src="../static/script.js"></script>
+    <script src="../static/questions.js"></script>
+    <script>
+        // JavaScript to stop the camera by calling the Flask route
+        document.getElementById('stopButton').addEventListener('click', function() {
+            window.stopBrowserCamera?.();
+            fetch('/stop_camera', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Camera and server stopped:', data);
+                    if (window.stopBrowserCamera) {
+                        window.stopBrowserCamera();
+                    }
+                    document.getElementById('videoElement').removeAttribute('src');
+                    document.getElementById('cameraPanel').classList.add('hidden');
+                    document.getElementById('stopCameraPanel').classList.add('hidden');
+                    alert('Camera and server stopped');
+                })
+                .catch(error => {
+                    console.error('Error stopping camera:', error);
+                    alert('Error stopping camera');
+                });
+        });
+    </script>
+</body>
+</html>

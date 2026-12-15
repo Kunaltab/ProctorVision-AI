@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Leaderboard - Activity Summary</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+        th { background-color: #f2f2f2; }
+        h2, h3 { text-align: center; }
+    </style>
+</head>
+<body>
+    <h2>Leaderboard - Proctoring Activity Log</h2>
+
+    <h3>Summary:</h3>
+    <ul>
+        <li>Total Entries: {{ summary.total_entries }}</li>
+        <li>Total Blinks: {{ summary.blink_count }}</li>
+        <li>No Blink Events: {{ summary.no_blink_count }}</li>
+        <li>Mouth Open Events: {{ summary.mouth_open_count }}</li>
+        <li>Mouth Close Events: {{ summary.mouth_close_count }}</li>
+        <li>Head Up Events: {{ summary.head_up_count }}</li>
+        <li>Head Down Events: {{ summary.head_down_count }}</li>
+    </ul>
+
+    <h3>Full Log:</h3>
+    <table>
+        <tr>
+            <th>Timestamp</th>
+            <th>Face</th>
+            <th>Eye</th>
+            <th>Mouth</th>
+            <th>Confidence</th>
+            <th>Head Direction</th>
+        </tr>
+        {% for entry in log_data %}
+        <tr>
+            <td>{{ entry['Time'] }}</td>
+            <td>{{ entry['Face'] }}</td>
+            <td>{{ entry['Eye Activity'] }}</td>
+            <td>{{ entry['Mouth'] }}</td>
+            <td>{{ entry['Confidence'] }}</td>
+            <td>{{ entry['Head Direction'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
