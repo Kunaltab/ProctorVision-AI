@@ -13,6 +13,18 @@ A local exam portal with a timed quiz and a webcam-based proctoring demonstratio
 
 These estimates can be inaccurate. Activity should be reviewed by a person and should not be treated as proof of misconduct.
 
+## Models Used
+
+| Model / technique | Purpose | Implementation |
+| --- | --- | --- |
+| **YOLOv3-tiny (pretrained object detection model)** | Detects objects visible in webcam frames using COCO class labels. | OpenCV DNN loads `object_detection_model/config/yolov3-tiny.cfg` and `object_detection_model/weights/yolov3-tiny.weights`; labels come from `object_detection_model/objectLabels/coco.names`. |
+| **dlib HOG-based frontal face detector** | Locates and counts faces in each frame. | `dlib.get_frontal_face_detector()` in `facial_detections.py`. |
+| **dlib 68-point facial landmark predictor (pretrained shape predictor)** | Finds facial landmark points used for eye tracking, blink estimation, mouth movement, and head pose estimation. | `shape_predictor_68_face_landmarks.dat`, downloaded by `scripts/download_landmarks.py` and loaded through `model_paths.py`. |
+
+**Additional computer vision techniques:** Eye gaze uses landmark-guided eye regions and adaptive thresholding; blinking and mouth opening use geometric landmark-distance ratios/thresholds; head pose uses OpenCV `solvePnP` with facial landmarks. These are rule-based calculations, **not separate trained machine-learning models**.
+
+The YOLO files are included in the repository. The large dlib landmark model is downloaded during setup and is not committed. Check the model/data usage terms described in the setup section before reuse.
+
 ## Requirements
 
 - Python 3.11 or 3.12 recommended
